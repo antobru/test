@@ -15,6 +15,11 @@ type AuthenticationResult = {
 const DEMO_USERNAME = 'demo';
 const DEMO_PASSWORD = 'Password123!';
 
+const inputBaseClassName =
+  'rounded-lg border px-3.5 py-3 text-slate-800 transition duration-200 placeholder:text-slate-400 focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:opacity-65';
+const inputValidClassName = 'border-slate-300 focus:border-blue-600 focus:ring-blue-600/20';
+const inputInvalidClassName = 'border-red-600 focus:border-red-600 focus:ring-red-600/20';
+
 function authenticateUser({ username, password }: LoginFormValues): Promise<AuthenticationResult> {
   return new Promise((resolve) => {
     window.setTimeout(() => {
@@ -102,28 +107,33 @@ function Login() {
   };
 
   return (
-    <section className="page login-page" aria-labelledby="login-title">
-      <div className="login-intro">
-        <h1 id="login-title">Login</h1>
-        <p>Accedi con le tue credenziali per continuare a usare l'applicazione in modo sicuro.</p>
+    <section className="mx-auto max-w-xl rounded-2xl bg-white p-6 shadow-xl shadow-slate-200/70 sm:p-8" aria-labelledby="login-title">
+      <div className="mb-6">
+        <h1 id="login-title" className="mb-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+          Login
+        </h1>
+        <p className="text-lg leading-8 text-slate-700">Accedi con le tue credenziali per continuare a usare l'applicazione in modo sicuro.</p>
       </div>
 
       {authenticatedUser && (
-        <div className="login-alert login-alert-success" role="status">
+        <div className="mb-5 rounded-xl bg-green-100 px-4 py-3.5 font-semibold text-green-800" role="status">
           Accesso effettuato correttamente. Bentornato, {authenticatedUser}.
         </div>
       )}
 
       {authenticationError && (
-        <div className="login-alert login-alert-error" role="alert">
+        <div className="mb-5 rounded-xl bg-red-100 px-4 py-3.5 font-semibold text-red-800" role="alert">
           {authenticationError}
         </div>
       )}
 
-      <form className="login-form" onSubmit={handleSubmit} noValidate>
-        <div className="form-field">
-          <label htmlFor="username">Nome utente</label>
+      <form className="flex flex-col gap-5" onSubmit={handleSubmit} noValidate>
+        <div className="flex flex-col gap-2">
+          <label className="font-bold text-slate-800" htmlFor="username">
+            Nome utente
+          </label>
           <input
+            className={`${inputBaseClassName} ${formErrors.username ? inputInvalidClassName : inputValidClassName}`}
             id="username"
             name="username"
             type="text"
@@ -136,15 +146,18 @@ function Login() {
             required
           />
           {formErrors.username && (
-            <span className="form-error" id="username-error" role="alert">
+            <span className="text-sm font-semibold text-red-700" id="username-error" role="alert">
               {formErrors.username}
             </span>
           )}
         </div>
 
-        <div className="form-field">
-          <label htmlFor="password">Password</label>
+        <div className="flex flex-col gap-2">
+          <label className="font-bold text-slate-800" htmlFor="password">
+            Password
+          </label>
           <input
+            className={`${inputBaseClassName} ${formErrors.password ? inputInvalidClassName : inputValidClassName}`}
             id="password"
             name="password"
             type="password"
@@ -157,22 +170,26 @@ function Login() {
             required
           />
           {formErrors.password ? (
-            <span className="form-error" id="password-error" role="alert">
+            <span className="text-sm font-semibold text-red-700" id="password-error" role="alert">
               {formErrors.password}
             </span>
           ) : (
-            <span className="form-help" id="password-help">
+            <span className="text-sm text-slate-500" id="password-help">
               Usa almeno 8 caratteri.
             </span>
           )}
         </div>
 
-        <button className="login-submit" type="submit" disabled={isSubmitDisabled}>
+        <button
+          className="w-full rounded-lg bg-blue-600 px-5 py-3 font-bold text-white transition duration-200 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-600/30 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-65 sm:w-fit"
+          type="submit"
+          disabled={isSubmitDisabled}
+        >
           {isSubmitting ? 'Accesso in corso...' : 'Accedi'}
         </button>
       </form>
 
-      <p className="login-demo-note">Per provare il flusso di accesso usa demo / Password123!.</p>
+      <p className="mt-6 text-[0.95rem] leading-6 text-slate-500">Per provare il flusso di accesso usa demo / Password123!.</p>
     </section>
   );
 }
